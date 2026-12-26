@@ -1,3 +1,4 @@
+import { createListener } from './listener.js';
 import { RECIPES } from './recipes.js';
 import { clock, createKitchen } from './kitchen.js';
 import { openCall } from './call.js';
@@ -5,8 +6,6 @@ import { importRecipe } from './import.js';
 
 const $ = (id) => document.getElementById(id);
 const IDLE_MS = 4 * 60_000; // Detection is billed while connected, so a forgotten tab hangs up.
-const LONGEST = 12_000; // ms. Detection can miss the end of signing, so a request is closed after this.
-const PREROLL = 30; // frames, 2 seconds at the default 15 a second
 let kitchen = createKitchen(RECIPES[0]);
 let call = null; let camera = null; let lastUse = Date.now(); let replying = false; let rung = new Set(); let wake = null; let opening = false;
 
@@ -88,11 +87,11 @@ const canvas = Object.assign(document.createElement('canvas'), { width: 640, hei
 let painter = null; let clips = [];
 const paint = () => { if (sampleVideo.readyState >= 2) canvas.getContext('2d').drawImage(sampleVideo, 0, 0, 640, 480); };
 
-let cutoff = null; let still = false; let cut = false;
-const listen = (preroll) => { call?.start(preroll); cutoff = setTimeout(() => { cut = true; call?.stop(); }, LONGEST); };
+// Detection notices signing a moment late, so recognition starts with the frames just before it.
+const listener = createListener({ start: (frames) => call?.start(frames), stop: () => call?.stop() });
 
 function release() {
-  clearTimeout(cutoff); still = false; cut = false;
+  listener.end();
   clearInterval(painter); painter = null;
   camera?.getTracks().forEach((t) => t.stop()); camera = null; call = null; replying = false;
   $('me').srcObject = null; $('avatar').srcObject = null; $('menote').hidden = false; $('avatarnote').hidden = false;
@@ -122,12 +121,10 @@ async function begin(mode) {
         signing: (yes) => {
           signing(yes);
           if (yes && replying) call?.hush();
-          // Detection notices signing a moment late. Without the earlier frames the first sign is lost.
-          clearTimeout(cutoff); still = yes;
-          if (yes) listen(PREROLL); else call?.stop();
+          listener.activity(yes);
         },
         partial: (text) => { $('you').textContent = `You: ${text}…`; },
-        heard: (text) => { signing(false); hear(text); if (cut && still) { signing(true); listen(); } cut = false; },
+        heard: (text) => { signing(false); hear(text); listener.result(); },
         replying: (yes) => { replying = yes; },
         avatar: (stream) => { $('avatar').srcObject = stream; $('avatarnote').hidden = true; },
         closed: (reason) => { release(); state(reason ?? 'Camera off'); },
