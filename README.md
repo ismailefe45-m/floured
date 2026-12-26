@@ -4,6 +4,8 @@ A kitchen assistant you sign to when your hands are covered in flour.
 
 Voice assistants expect speech and apps expect a clean finger. Floured understands ASL through the camera: set, extend and cancel timers, move through a recipe, ask for amounts, swaps and oven heat. It answers in ASL with an avatar and in text. Paste your own recipe and it finds the ingredients, steps and timers.
 
+**Try it: https://floured.floured.workers.dev**. No camera or ASL? Choose "Try it with a sample signer".
+
 ## Why
 
 In a Gallaudet University study, 31 deaf and hard of hearing people used a simulated ASL assistant with messy hands. 84% favored ASL over touch apps ([DeVries, Tran et al., 2024](https://arxiv.org/abs/2404.14610)). In that study a hidden interpreter did the recognition. Here Sign-Speak does it.
@@ -26,7 +28,7 @@ npm start              # http://localhost:8090
 npm test
 ```
 
-Without a key you can still type requests. Behind a proxy set `TRUST_PROXY=1`.
+Without a key you can still type requests. Behind a proxy set `TRUST_PROXY=1`. `worker.mjs` and `wrangler.jsonc` run the same app on Cloudflare Workers.
 
 ## Limits
 
