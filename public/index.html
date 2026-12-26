@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floured: a kitchen assistant you sign to</title>
+<meta name="description" content="Set timers, move through a recipe and ask for swaps in ASL, without touching a screen.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%23123a5c'/><path d='M16 7v9l6 4' stroke='%23ffc93c' stroke-width='3' fill='none'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Floured</h1>
+  <div class="tabs" id="recipes" role="group" aria-label="Recipe"></div>
+  <p id="state" role="status">Ready to start</p>
+</header>
+<main>
+  <section class="recipe" aria-label="Recipe step">
+    <p id="count"></p>
+    <h2 id="step"></h2>
+    <p id="heat"></p>
+    <div class="row">
+      <button id="back" type="button">Back</button>
+      <button id="next" type="button">Next step</button>
+      <button id="steptimer" type="button" class="warm"></button>
+      <button id="remove" type="button" hidden>Delete recipe</button>
+    </div>
+  </section>
+  <section class="talk" aria-label="Conversation">
+    <div class="faces">
+      <figure><video id="avatar" autoplay playsinline muted></video><div id="avatarnote">The assistant signs here</div></figure>
+      <figure><video id="me" autoplay playsinline muted></video><div id="menote">You sign here</div></figure>
+    </div>
+    <p id="you"></p>
+    <p id="reply" aria-live="polite"></p>
+    <div class="row" id="starters">
+      <button id="camera" type="button" class="main">Start signing</button>
+      <button id="sample" type="button" hidden>Try it with a sample signer</button>
+      <button id="end" type="button" hidden>Stop camera</button>
+    </div>
+    <div class="row" id="clips" role="group" aria-label="Sample requests" hidden></div>
+    <form id="form"><label for="text">Or type a request</label><div class="row"><input id="text" autocomplete="off" placeholder="Pasta timer, 10 minutes"><button type="submit">Send</button></div></form>
+  </section>
+</main>
+<section id="timers" aria-label="Timers"></section>
+<dialog id="paste">
+  <form method="dialog" id="pasteform">
+    <h2>Add your recipe</h2>
+    <label for="ptitle">Name</label><input id="ptitle" maxlength="40" autocomplete="off">
+    <label for="ptext">Paste the ingredients and steps</label>
+    <textarea id="ptext" rows="11" placeholder="Ingredients&#10;2 eggs&#10;200 g flour&#10;&#10;Steps&#10;Mix everything.&#10;Bake for 25 minutes."></textarea>
+    <p id="pfound" role="status"></p>
+    <div class="row"><button id="psave" type="submit" class="main">Cook this</button><button id="pcancel" type="button">Close</button></div>
+  </form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

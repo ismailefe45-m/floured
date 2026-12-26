@@ -1,0 +1,30 @@
+[
+ {
+  "text": "Set a timer for ten minutes for the pasta.",
+  "file": "/clips/timer.mp4"
+ },
+ {
+  "text": "Set the sauce timer for fifteen minutes.",
+  "file": "/clips/sauce.mp4"
+ },
+ {
+  "text": "What is the next step?",
+  "file": "/clips/next.mp4"
+ },
+ {
+  "text": "How much time is left?",
+  "file": "/clips/left.mp4"
+ },
+ {
+  "text": "I have no eggs. What can I use instead?",
+  "file": "/clips/swap.mp4"
+ },
+ {
+  "text": "How much milk do I need?",
+  "file": "/clips/amount.mp4"
+ },
+ {
+  "text": "Okay, thank you.",
+  "file": "/clips/thanks.mp4"
+ }
+]

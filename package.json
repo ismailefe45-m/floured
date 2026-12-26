@@ -1,0 +1,13 @@
+{
+  "name": "floured",
+  "version": "0.1.0",
+  "description": "A kitchen assistant you sign to when your hands are covered in flour.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test",
+    "clips": "node --env-file=.env scripts/clips.mjs"
+  }
+}
