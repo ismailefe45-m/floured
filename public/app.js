@@ -124,7 +124,7 @@ async function begin(mode) {
           listener.activity(yes);
         },
         partial: (text) => { $('you').textContent = `You: ${text}…`; },
-        heard: (text) => { signing(false); hear(text); listener.result(); },
+        heard: (text) => { signing(false); if (text?.trim()) hear(text); else $('reply').textContent = 'I did not catch that. Please sign it again.'; listener.result(); },
         replying: (yes) => { replying = yes; },
         avatar: (stream) => { $('avatar').srcObject = stream; $('avatarnote').hidden = true; },
         closed: (reason) => { release(); state(reason ?? 'Camera off'); },
